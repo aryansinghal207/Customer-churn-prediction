@@ -29,8 +29,13 @@ def predict_data():
             Geography=request.form.get("Geography"),
             NumOfProducts=request.form.get("NumOfProducts"),
         )
-        prediction=prediction_obj.predict()
-        return render_template("home.html",results=prediction[0])
+        prediction = prediction_obj.predict()
+
+        if prediction[0] == 1:
+            result = "Customer is likely to churn"
+        else:
+            result = "Customer is not likely to churn"
+        return render_template("home.html", results=result)
     
 if __name__=="__main__":
     app.run(host="0.0.0.0",debug=True)

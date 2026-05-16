@@ -44,10 +44,10 @@ class PredictionPipeline:
         """
         try:
             logging.info("Loading the model.")
-            model=load_object("artifacts\model.pkl")
+            model=load_object(r"artifacts\model.pkl")
 
             logging.info("Loading the Preprocessor.")
-            preprocessor=load_object("artifacts\preprocessor.pkl")
+            preprocessor=load_object(r"artifacts\preprocessor.pkl")
 
             data=self._get_dataframe()
             prediction_data=preprocessor.transform(data)
