@@ -5,6 +5,6 @@ seaborn
 scikit-learn
 dill
 Flask
-imblearn
+imbalanced-learn
 mlflow
 -e .

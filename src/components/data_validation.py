@@ -35,9 +35,9 @@ class DataValidation:
             }
             for column,dtypes in expected_types.items():
                 if not dtypes(train_data[column]):
-                    raise CustomException(e,sys)
+                    raise CustomException(f"Train data column '{column}' failed expected type validation.", sys)
                 if not dtypes(test_data[column]):
-                    raise CustomException(e,sys)
+                    raise CustomException(f"Test data column '{column}' failed expected type validation.", sys)
             
             logging.info("Data Validation Successful.")
             # dropping the null values

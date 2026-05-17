@@ -1,3 +1,4 @@
+import os
 import sys
 from src.exception_handler import CustomException
 from src.logger import logging
@@ -44,10 +45,10 @@ class PredictionPipeline:
         """
         try:
             logging.info("Loading the model.")
-            model=load_object(r"artifacts\model.pkl")
+            model=load_object(os.path.join("artifacts","model.pkl"))
 
             logging.info("Loading the Preprocessor.")
-            preprocessor=load_object(r"artifacts\preprocessor.pkl")
+            preprocessor=load_object(os.path.join("artifacts","preprocessor.pkl"))
 
             data=self._get_dataframe()
             prediction_data=preprocessor.transform(data)

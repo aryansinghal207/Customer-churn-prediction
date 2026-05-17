@@ -20,15 +20,19 @@ def predict_data():
     if request.method=='GET':
         return render_template("home.html")
     else:
-        prediction_obj=PredictionPipeline(
-            Age=request.form.get("age"),
-            Gender=request.form.get("gender"),
-            Tenure=request.form.get("tenure"),
-            CreditScore=request.form.get("CreditScore"),
-            IsActiveMember=request.form.get("IsActiveMember"),
-            Geography=request.form.get("Geography"),
-            NumOfProducts=request.form.get("NumOfProducts"),
-        )
+        try:
+            prediction_obj=PredictionPipeline(
+                Age=int(request.form.get("age")),
+                Gender=request.form.get("gender"),
+                Tenure=int(request.form.get("tenure")),
+                CreditScore=int(request.form.get("CreditScore")),
+                IsActiveMember=int(request.form.get("IsActiveMember")),
+                Geography=request.form.get("Geography"),
+                NumOfProducts=request.form.get("NumOfProducts"),
+            )
+        except (TypeError,ValueError) as e:
+            return render_template("home.html", results="Invalid input values. Please check your entries.")
+
         prediction = prediction_obj.predict()
 
         if prediction[0] == 1:
@@ -39,6 +43,4 @@ def predict_data():
     
 if __name__=="__main__":
     app.run(host="127.0.0.1", port=5000, debug=True)
-        
-
-
+    
